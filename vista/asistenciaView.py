@@ -1,0 +1,85 @@
+import flet as ft 
+
+class AsistenciaView: 
+    def __init__(self, page: ft.Page):
+        self.page = page
+        self.page.title = "Sistema de asistencia"
+        self.page.window_width = 500
+        self.page.window_height = 700
+        self.page.padding = 20
+
+        self.txt_nombre = ft.TextField(
+            label = "Nombre del alumno",
+            width = 400
+        )
+
+        self.txt_grupo = ft.TextField(
+            label = "Grupo",
+            width = 400
+        )
+
+        self.txt_materia = ft.TextField(
+            label = "Materia",
+            width = 400
+        )
+
+        self.chk_presente = ft.Checkbox(
+            label = "presente"
+        )
+
+        self.btn_registrar = ft.ElevatedButton(
+            "Registrar asistencia",
+            width = 200
+        )
+        
+        self.btn_limpiar = ft.ElevatedButton(
+            "Limpiar",
+            width = 200,
+            bgcolor = "grey100",
+            color = "black"
+        )
+        
+        self.lbl_mensaje = ft.Text(
+            value = "",
+            size=16 
+        )
+
+        self.lista_registrados = ft.Column()
+
+    def construirIntefaz(self):
+        return ft.Column(
+            controls= [
+                ft.Text(
+                    "Registro de asistencia",
+                    size = 30, 
+                    weight = "bold"
+                ),
+
+                ft.Divider(),
+                self.txt_nombre,
+                self.txt_grupo,
+                self.txt_materia,
+                self.chk_presente,
+                
+                ft.Row(
+                    controls=[
+                        self.btn_registrar,
+                        self.btn_limpiar
+                    ]
+                ),
+                
+                self.lbl_mensaje,
+
+                ft.Text(
+                    "Lista de registros",
+                    size = 20,
+                    weight = "bold"
+                ),
+                self.lista_registrados
+            ]
+        )  
+
+    def agregarTexto(self, texto):
+        return ft.Text(value=texto, size = 16)
+        
+              
